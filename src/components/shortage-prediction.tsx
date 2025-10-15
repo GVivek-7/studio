@@ -95,7 +95,7 @@ export default function ShortagePrediction({ data }: Props) {
             <CardContent>
                 <div className="text-3xl font-bold">{data.pricing.currentPrice}</div>
                 <p className="text-xs text-muted-foreground">
-                    Switch to save ~<span className="font-semibold text-primary">{data.pricing.monthlySavings}/month</span>
+                    Switch to {data.pricing.cheapestAlternative} to save ~<span className="font-semibold text-primary">{data.pricing.monthlySavings}/month</span>
                 </p>
             </CardContent>
         </Card>
