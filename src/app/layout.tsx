@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'MedShortage',
+  title: 'Nalamdhaanaa',
   description: 'Proactively predict and manage drug shortages.',
 };
 

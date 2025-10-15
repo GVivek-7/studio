@@ -8,7 +8,7 @@ export default function Home() {
         <div className="mb-4 flex items-center gap-3">
           <Pill className="h-12 w-12 text-primary" />
           <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
-            MedShortage
+            Nalamdhaanaa
           </h1>
         </div>
         <p className="max-w-[700px] text-lg text-muted-foreground md:text-xl">
