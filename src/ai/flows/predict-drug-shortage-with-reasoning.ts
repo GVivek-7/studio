@@ -44,10 +44,10 @@ const PredictDrugShortageWithReasoningOutputSchema = z.object({
     availability: z.string()
   })).describe('Alternative medications sorted by availability and price.'),
   pricing: z.object({
-    currentPrice: z.string().describe('The current price of the drug.'),
+    currentPrice: z.string().describe('The current price of the drug in rupees (₹).'),
     cheapestAlternative: z.string().describe('The name of the cheapest alternative drug.'),
-    cheapestPrice: z.string().describe('The price of the cheapest alternative drug.'),
-    monthlySavings: z.string().describe('The potential monthly savings by switching to the cheapest alternative.')
+    cheapestPrice: z.string().describe('The price of the cheapest alternative drug in rupees (₹).'),
+    monthlySavings: z.string().describe('The potential monthly savings in rupees (₹) by switching to the cheapest alternative.')
   }).describe('The pricing information.'),
   recommendations: z.array(z.object({
     priority: z.string().describe('The priority level of the recommendation (URGENT, HIGH, MEDIUM, LOW).'),
@@ -67,11 +67,11 @@ const prompt = ai.definePrompt({
   output: {schema: PredictDrugShortageWithReasoningOutputSchema},
   prompt: `You are an expert in predicting drug shortages. Based on the provided information about the drug,
   its risk factors, and available alternatives, predict the likelihood of a drug shortage, estimate the shortage date,
-  and provide recommendations.
+  and provide recommendations. All monetary values should be in Indian Rupees (₹).
 
   Drug Name: {{{drugName}}}
   Risk Factors: {{#if riskFactors}}{{#each riskFactors}}{{{this}}}, {{/each}}{{else}}None{{/if}}
-  Alternatives: {{#if alternatives}}{{#each alternatives}}{{{name}}} ({{{availability}}}, {{{price}}}), {{/each}}{{else}}None{{/if}}
+  Alternatives: {{#if alternatives}}{{#each alternatives}}{{{name}}} ({{{availability}}}, ₹{{{price}}}), {{/each}}{{else}}None{{/if}}
 
   Consider the following:
   - A HIGH risk score (above 0.7) indicates a potential shortage within 15 days.
@@ -89,7 +89,7 @@ const prompt = ai.definePrompt({
   The 'icon' property should be an emoji relevant to the risk.
   The 'color' property should be a color relevant to the risk.
 
-  The pricing object should provide a cost comparison of the drug with its alternatives.
+  The pricing object should provide a cost comparison of the drug with its alternatives. Ensure all prices and savings are prefixed with the rupee symbol (₹).
   For recommendations, provide a list of actionable steps based on the shortage risk with an appropriate priority level.
 `,
 });

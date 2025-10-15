@@ -2,7 +2,7 @@ import type { PredictDrugShortageWithReasoningOutput } from "@/ai/flows/predict-
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Clock, BarChart2, DollarSign, Pill, AlertTriangle, CheckCircle, AlertCircle as AlertCircleIcon } from "lucide-react";
+import { Clock, BarChart2, Pill, AlertTriangle, CheckCircle, AlertCircle as AlertCircleIcon } from "lucide-react";
 import RiskIndicator from "./risk-indicator";
 import AlternativesTable from "./alternatives-table";
 import RecommendationsAccordion from "./recommendations-accordion";
@@ -89,7 +89,7 @@ export default function ShortagePrediction({ data }: Props) {
             <CardHeader className="pb-2">
                 <CardTitle className="text-base font-medium flex items-center justify-between">
                     <span>Pricing & Savings</span>
-                    <DollarSign className="h-5 w-5 text-muted-foreground"/>
+                    <span className="font-bold text-muted-foreground">₹</span>
                 </CardTitle>
             </CardHeader>
             <CardContent>
