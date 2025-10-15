@@ -30,12 +30,12 @@ export default function ShortagePrediction({ data }: Props) {
       title: 'text-destructive'
     },
     MEDIUM: {
-      alert: 'border-orange-500/50 text-orange-600 bg-orange-500/10 dark:text-orange-400',
-      title: 'text-orange-600 dark:text-orange-400'
+      alert: 'border-orange-500/50 text-orange-600 bg-orange-500/10',
+      title: 'text-orange-600'
     },
     LOW: {
-        alert: 'border-green-500/50 text-green-700 bg-green-500/10 dark:text-green-400',
-        title: 'text-green-700 dark:text-green-400'
+        alert: 'border-green-500/50 text-green-700 bg-green-500/10',
+        title: 'text-green-700'
     },
   }[data.shortageRisk.level.toUpperCase()] || { alert: 'border-border', title: 'text-foreground' };
   
