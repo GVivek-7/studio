@@ -1,6 +1,7 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState, useEffect, useRef, useState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { checkDrugShortage, FormState } from '@/app/actions';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -8,7 +9,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { AlertCircle, Loader2, Search } from 'lucide-react';
 import ShortagePrediction from './shortage-prediction';
-import { useEffect, useRef, useState } from 'react';
 import { drugs } from '@/lib/drugs';
 
 const initialState: FormState = {
@@ -33,7 +33,7 @@ function SubmitButton() {
 }
 
 export default function DrugShortageChecker() {
-  const [state, formAction] = useFormState(checkDrugShortage, initialState);
+  const [state, formAction] = useActionState(checkDrugShortage, initialState);
   const formRef = useRef<HTMLFormElement>(null);
   const [inputValue, setInputValue] = useState('');
   const [suggestions, setSuggestions] = useState<string[]>([]);
